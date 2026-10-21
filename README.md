@@ -29,7 +29,7 @@ I am a beginner in testing. This is a practice project, not commercial experienc
 117 test cases, 315 runs across **Chromium, Firefox, WebKit (Safari engine), a Pixel 7 phone emulation and the API**, in under 3 minutes.
 
 **22 bugs found** (18 on the practice targets, 4 on my own RAG demo), each with steps, expected and actual result, evidence and a test: [reports/BUG-REPORTS.md](reports/BUG-REPORTS.md).
-Highlights: a session that is only a typed cookie (BUG-011), checkout accepts blank names (BUG-014), a moved cart icon found by pixel comparison (BUG-015), an API that answers 200 to a wrong password (BUG-API-01), and on my own RAG demo a script that fails with 404 on every page load (BUG-RAG-01) and icon-only buttons without a name on a phone (BUG-RAG-02).
+Highlights: a session that is only a typed cookie (BUG-011), checkout accepts blank names (BUG-014), a moved cart icon found by pixel comparison (BUG-015), an API that answers 200 to a wrong password (BUG-API-01), and on my own RAG demo a script that failed with 404 on every page load (BUG-RAG-01, since fixed; the weekly CI run reported the fix by itself) and icon-only buttons without a name on a phone (BUG-RAG-02).
 
 ## How to run
 

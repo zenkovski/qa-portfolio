@@ -240,12 +240,14 @@ A public practice API for testers. Tests are in `tests/api/booker.api.spec.ts`. 
 
 ## BUG-RAG-01 — A script request fails with 404 on every page load
 
+**Status: fixed** (found 9. 10. 2026, fixed between 12. and 19. 10. 2026). The Vercel Analytics feature was switched on for the project, so the script now answers `200`. No code changed. The test is now the normal test `TC-RAG-56`. See [the incident](../docs/incidents/2026-10-19-bug-rag-01-opraveny.md).
+
 **Severity:** Low · **Target:** RAG demo (https://lukas-rag.vercel.app), my own project
 
 **Steps:** open the page with the developer tools open, tab Network.
 **Expected:** no failed request, no console error.
 **Actual:** `GET /_vercel/insights/script.js` answers `404`, and the console shows an error on every load. The page includes the Vercel Analytics script tag, but the feature is not enabled for the project, so nothing is measured and every visitor gets an error.
-**Test:** `BUG-RAG-01` (tests/rag/rag.ui.spec.ts)
+**Test:** was `BUG-RAG-01`, now `TC-RAG-56` (tests/rag/rag.ui.spec.ts)
 
 ---
 

@@ -21,4 +21,5 @@ Every confirmed bug gets one test with the ID `BUG-xxx`. The test asserts the **
 ## Consequences
 
 - The site counts these separately ("bug confirmed by a test"), so a green run is not presented as "everything works".
+- First real case: on 19. 10. 2026 the weekly run went red because BUG-RAG-01 was fixed. The red run was the signal, not a fault. See [the incident](../incidents/2026-10-19-bug-rag-01-opraveny.md).
 - A test that fails for the wrong reason also looks like an expected failure. Mitigation: every bug test was first run as a normal test and its failure message was read, and the report lists the exact observed values.

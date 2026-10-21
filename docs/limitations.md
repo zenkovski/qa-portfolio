@@ -7,7 +7,7 @@ What this suite does not do, and what I did not measure. Written so that nothing
 - **A green run is not proof of quality.** 117 test cases show that the things I thought of work today. They say nothing about what I did not think of.
 - **Public targets change without a commit here.** Sauce Demo, Restful-Booker and the RAG demo can change or be offline. That is why the CI runs every Monday and why a short outage shows as "flaky", not as a silent pass.
 - **Most Sauce Demo "bugs" are placed there on purpose.** The value is the method, not the discovery.
-- **The RAG demo is my own project.** The findings on it (BUG-RAG-01 to 04) are real, but I tested my own work, so I know where to look. A tester who did not build it would probably find other things. I did not change the demo to hide or fix anything.
+- **The RAG demo is my own project.** The findings on it (BUG-RAG-01 to 04) are real, but I tested my own work, so I know where to look. A tester who did not build it would probably find other things. I did not change the demo code to hide or fix anything. BUG-RAG-01 went away in October 2026 because the Analytics feature was switched on in the hosting settings, see [the incident](incidents/2026-10-19-bug-rag-01-opraveny.md).
 
 ## What is not tested
 

@@ -178,7 +178,7 @@ html[lang="en"] .cs{display:none !important}
 .bid{font-family:var(--mono);font-size:12.5px;color:var(--accent);flex:none}
 .bt{font-weight:600}
 .sev{font-family:var(--mono);font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid currentColor;flex:none}
-.sev.High{color:var(--bad)} .sev.Medium{color:var(--warn)} .sev.Low{color:var(--ice)}
+.sev.High{color:var(--bad)} .sev.Medium{color:var(--warn)} .sev.Low{color:var(--ice)} .sev.fixed{color:var(--accent)}
 .bb{padding:2px 16px 16px;border-top:1px solid var(--line)}
 .bb h4{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px;font-weight:500}
 .bb ol{margin:0 0 0 20px;color:var(--soft)}
@@ -496,7 +496,7 @@ function renderBugs(){
   const open = new Set([...document.querySelectorAll('.bug[open]')].map(d => d.dataset.id));
   document.getElementById('bugs').innerHTML = BUGS.filter(b => bflt === 'all' || b.type === bflt).map(b => {
     const shots = (b.ev || []).map(([f,cap]) => `<figure><a href="img/${f}.webp" target="_blank" rel="noopener"><img loading="lazy" src="img/${f}.webp" alt="${esc(b.id)} ${esc(cap)}"></a><figcaption>${esc(cap)}</figcaption></figure>`).join('');
-    return `<details class="bug" data-id="${b.id}" ${open.has(b.id)?'open':''}><summary><span class="bid">${b.id}</span><span class="bt">${esc(b.title)}</span><span class="sev ${b.sev}">${b.sev}</span></summary>
+    return `<details class="bug" data-id="${b.id}" ${open.has(b.id)?'open':''}><summary><span class="bid">${b.id}</span><span class="bt">${esc(b.title)}</span>${b.fixed ? '<span class="sev fixed">Fixed</span>' : ''}<span class="sev ${b.sev}">${b.sev}</span></summary>
       <div class="bb"><p class="meta">${esc(b.where)}</p>
       <h4>Steps</h4><ol>${b.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
       <div class="two"><div><h4>Expected</h4><p>${esc(b.exp)}</p></div><div><h4>Actual</h4><p>${esc(b.act)}</p></div></div>

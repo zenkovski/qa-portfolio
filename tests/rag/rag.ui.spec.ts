@@ -107,15 +107,15 @@ test.describe('RAG-QUALITY: accessibility, errors, speed, headers', () => {
     expect(res.headers()['strict-transport-security']).toMatch(/max-age=\d+/);
   });
 
-  // ---- known defects of the target (expected to fail, see reports/BUG-REPORTS.md) ----
-
-  test('BUG-RAG-01 the page loads without failed requests and console errors', { tag: '@rag' }, async ({ page }) => {
-    test.fail(true, 'BUG-RAG-01');
+  // Was BUG-RAG-01 (404 for /_vercel/insights/script.js). Fixed in October 2026, see
+  // docs/incidents/2026-10-19-bug-rag-01-opraveny.md. Now a normal test that guards the fix.
+  test('TC-RAG-56 the page loads without failed requests and console errors', { tag: ['@rag', '@regression'] }, async ({ page }) => {
     const { consoleErrors, failed } = await openRag(page);
     await page.waitForTimeout(1500);
-    // today: 404 for /_vercel/insights/script.js on every load
     expect([...failed, ...consoleErrors.filter((e) => !/Failed to load resource/.test(e))]).toEqual([]);
   });
+
+  // ---- known defects of the target (expected to fail, see reports/BUG-REPORTS.md) ----
 
   test('BUG-RAG-02 no WCAG A/AA violations (axe-core)', { tag: ['@rag', '@a11y'] }, async ({ page, browserName }) => {
     test.fail(true, 'BUG-RAG-02');

@@ -106,7 +106,7 @@ The RAG demo answers questions with a language model and promises that every sen
 
 1. **Does the promise hold in the data?** `/data.json` is checked: every citation `[n]` points to a delivered source, every source exists, counts match, every answer has a citation or is a refusal (`TC-RAG-01` to `10`).
 2. **Does the API refuse what it must refuse?** Wrong method, missing header, foreign origin, bad length, honeypot, invalid proof of work, malformed JSON (`TC-RAG-20` to `30`).
-3. **Does the page work for a visitor?** Presets, citation click, filters, map, disclaimer, phone layout, speed, accessibility, headers (`TC-RAG-40` to `55`, `BUG-RAG-01` to `04`).
+3. **Does the page work for a visitor?** Presets, citation click, filters, map, disclaimer, phone layout, speed, accessibility, headers (`TC-RAG-40` to `56`, `BUG-RAG-02` to `04`).
 
 Rule that shapes all of it: **no test may call the model** ([ADR-002](decisions/ADR-002-bez-modelu-v-testech-rag.md)). Whether an answer is *right* is a different question, measured with a labelled question set in the rag-demo project.
 
