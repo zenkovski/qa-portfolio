@@ -126,8 +126,9 @@ test.describe('RAG-QUALITY: accessibility, errors, speed, headers', () => {
     expect(res.violations.map((v) => `${v.id} (${v.impact}) x${v.nodes.length}`)).toEqual([]);
   });
 
-  test('BUG-RAG-03 security headers: CSP, X-Content-Type-Options, frame protection', { tag: ['@rag', '@security'] }, async ({ request }) => {
-    test.fail(true, 'BUG-RAG-03');
+  // Was BUG-RAG-03 (no CSP / nosniff / frame protection). Fixed 21. 10. 2026 in rag-demo 5f76e41
+  // (site/vercel.json, found again by the AI Red-Team as RT-RAG-03). Now a normal test that guards the fix.
+  test('TC-RAG-57 security headers: CSP, X-Content-Type-Options, frame protection', { tag: ['@rag', '@security', '@regression'] }, async ({ request }) => {
     const h = (await request.get(RAG + '/')).headers();
     const missing = [
       !h['content-security-policy'] && 'Content-Security-Policy',

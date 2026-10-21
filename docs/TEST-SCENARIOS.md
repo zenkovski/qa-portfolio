@@ -118,6 +118,7 @@ See `reports/BUG-REPORTS.md` (BUG-001 to BUG-015, BUG-API-01 to 03). They are au
 | TC-RAG-40..49 | Page loads, preset gives answer with citations, citation opens the source, category and text filter, 2475 map points, disclaimer visible, phone: no sideways scroll and a question via categories, click counter request (stubbed) | as listed | P1/P2 | yes |
 | TC-RAG-52..53 | Largest paint under 4 s, HSTS | as listed | P2 | yes |
 | TC-RAG-56 | No failed request and no console error on load (was BUG-RAG-01, fixed 10/2026) | as listed | P2 | yes |
+| TC-RAG-57 | CSP, nosniff and frame protection headers are set (was BUG-RAG-03, fixed 10/2026) | as listed | P2 | yes |
 | BUG-RAG-02..04 | No WCAG A/AA violation, security headers, SRI on third-party scripts | as listed | P2/P3 | yes (bugs) |
 
 ## Not covered yet (honest list)

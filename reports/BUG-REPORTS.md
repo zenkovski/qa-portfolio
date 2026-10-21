@@ -266,13 +266,15 @@ A public practice API for testers. Tests are in `tests/api/booker.api.spec.ts`. 
 
 ## BUG-RAG-03 — No Content-Security-Policy, X-Content-Type-Options or frame protection
 
+**Status: fixed** (found 9. 10. 2026, fixed 21. 10. 2026). The demo now sends `Content-Security-Policy` (inline scripts allowed by hash, no `unsafe-inline` for scripts), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` and `Referrer-Policy` from `site/vercel.json` (rag-demo commit `5f76e41`). The test is now the normal test `TC-RAG-57`.
+
 **Severity:** Low · **Target:** RAG demo
 
 **Steps:** request `/` and read the response headers.
 **Expected:** `Content-Security-Policy`, `X-Content-Type-Options: nosniff` and `X-Frame-Options` (or `frame-ancestors`).
 **Actual:** only `Strict-Transport-Security` is set. The page can be put in a frame on another site (clickjacking), and nothing limits where scripts may load from.
 **Note:** the page shows no private data, so the impact is small. It is listed because the page has a form that calls a paid API.
-**Test:** `BUG-RAG-03` (tests/rag/rag.ui.spec.ts)
+**Test:** was `BUG-RAG-03`, now `TC-RAG-57` (tests/rag/rag.ui.spec.ts)
 
 ---
 
