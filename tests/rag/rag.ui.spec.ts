@@ -48,7 +48,10 @@ test.describe('RAG-UI: what a visitor sees', () => {
 
   test('TC-RAG-45 the map draws one point per chunk (2475)', { tag: '@rag' }, async ({ page }) => {
     await openRag(page);
-    await expect.poll(() => page.locator('svg circle').count()).toBe(2475);
+    await page.locator('#graph').scrollIntoViewIfNeeded(); // the map is drawn only when a visitor gets to it
+    // the points are drawn as a few paths, one "M x y" per point (faster on old phones)
+    const points = () => page.locator('#graph .dots path').evaluateAll((paths) => paths.reduce((n, p) => n + (p.getAttribute('d') ?? '').split('M').length - 1, 0));
+    await expect.poll(points).toBe(2475);
   });
 
   test('TC-RAG-46 a legal disclaimer is visible', { tag: '@rag' }, async ({ page }) => {
