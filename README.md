@@ -13,6 +13,8 @@ I am a beginner in testing. This is a practice project, not commercial experienc
 
 **Live page with the test report:** https://lukas-qa.vercel.app
 
+[![The QA Lab page: 117 test cases, 22 bugs found](docs/screen.jpg)](https://lukas-qa.vercel.app)
+
 ## What is inside
 
 | Kind | Tests | What it checks |
