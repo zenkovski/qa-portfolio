@@ -100,3 +100,7 @@ What stays with a human: deciding what counts as a bug and how severe it is, and
 - Security checks are only those a tester can do from the browser. This is not a penetration test.
 - The RAG demo is my own project, so I knew where to look. Whether its answers are legally correct is measured in rag-demo, not here.
 - The material of 9. 10. 2026 (RAG tests, ADRs, incident notes) was not read line by line by me before publishing: see [docs/ai-assisted-development.md](docs/ai-assisted-development.md). Full list: [docs/limitations.md](docs/limitations.md).
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
